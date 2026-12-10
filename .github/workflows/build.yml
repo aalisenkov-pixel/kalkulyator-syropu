@@ -1,0 +1,71 @@
+# Збирання APK «Калькулятор сиропу» на серверах GitHub.
+# Запускається сам після кожного завантаження файлів, або вручну: Actions → Build APK → Run workflow.
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build APK
+        env:
+          VC: ${{ github.run_number }}
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if ! ls -d "$SDK"/build-tools/*/ >/dev/null 2>&1 || ! ls -d "$SDK"/platforms/android-*/ >/dev/null 2>&1; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-35" >/dev/null
+          fi
+          BT=$(ls -d "$SDK"/build-tools/*/ | sort -V | tail -1)
+          PLAT=$(ls -d "$SDK"/platforms/android-*/ | sort -V | tail -1)android.jar
+          echo "build-tools: $BT"; echo "platform: $PLAT"
+
+          rm -rf build out; mkdir -p build/classes build/dex out
+
+          # ресурси + маніфест + сторінка калькулятора
+          "$BT/aapt2" compile --dir res -o build/res.zip
+          "$BT/aapt2" link -I "$PLAT" --manifest AndroidManifest.xml -A assets \
+            --min-sdk-version 14 --target-sdk-version 29 \
+            --version-code "$VC" --version-name "1.$VC" \
+            -o build/base.apk build/res.zip
+
+          # Java → байткод Android
+          javac --release 8 -encoding UTF-8 -nowarn -classpath "$PLAT" -d build/classes $(find src -name '*.java')
+          "$BT/d8" --release --min-api 14 --lib "$PLAT" --output build/dex $(find build/classes -name '*.class')
+
+          cp build/base.apk build/unsigned.apk
+          (cd build/dex && zip -q -j ../unsigned.apk classes.dex)
+          "$BT/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
+
+          # підпис (однаковий ключ → нові версії ставляться поверх старих зі збереженням рецепта)
+          "$BT/apksigner" sign --ks release.keystore --ks-key-alias syrup \
+            --ks-pass pass:syrup2026 --key-pass pass:syrup2026 \
+            --min-sdk-version 14 --out out/Kalkulyator-syropu.apk build/aligned.apk
+          "$BT/apksigner" verify --min-sdk-version 14 -v out/Kalkulyator-syropu.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kalkulyator-syropu
+          path: out/Kalkulyator-syropu.apk
+
+      - name: Publish release (APK можна скачати прямо з телефона)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.${{ github.run_number }}" out/Kalkulyator-syropu.apk \
+            --title "Калькулятор сиропу 1.${{ github.run_number }}" \
+            --notes "Встановіть файл Kalkulyator-syropu.apk на телефон."
