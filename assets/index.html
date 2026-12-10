@@ -24,42 +24,39 @@ td{vertical-align:middle;padding:0}
   background:#e8e8e8;font-size:24px;font-weight:bold;text-align:center;cursor:pointer;color:#000}
 .btn:active,.btn.press{background:#bdbdbd}
 
-/* Редактор */
-.section{border:2px solid #555;margin:0 0 10px;background:#fff}
-.section h2{margin:0;padding:7px 8px;font-size:23px;font-weight:bold;background:#dcdcdc;border-bottom:2px solid #555}
-.item{border-top:1px solid #999;padding:8px 8px 9px}
-.section h2+.item,.sep+.item{border-top:0}
-.sep{height:6px;background:#444}
-.name{font-size:26px;font-weight:bold;line-height:1.15}
-.hint{font-size:18px;font-weight:bold;color:#444;line-height:1.15;padding-right:8px!important}
-.ck{width:62px;text-align:right}
+/* Редактор: компактно — один рядок на пункт */
+.section{border:2px solid #555;margin:0 0 6px;background:#fff}
+.section h2{margin:0;padding:3px 6px;font-size:21px;font-weight:bold;background:#dcdcdc;border-bottom:2px solid #555}
+.ed td{border-top:1px solid #aaa;padding:3px 2px}
+.ed tr:first-child td{border-top:0}
+.ed .sep td{border-top:5px solid #444;padding:0;height:0}
+.name{font-size:23px;font-weight:bold;line-height:1.08;padding-left:6px!important}
+.hint{display:block;font-size:16px;font-weight:bold;color:#444;line-height:1.1}
+.big-hint{font-size:20px;color:#000}
 .nw{white-space:nowrap}
-.big-hint{font-size:22px;color:#000}
-.line2{margin-top:6px}
-.in{width:132px}
-.in-n{width:34%}
-.x{width:34px;text-align:center;font-size:24px;font-weight:bold}
-.un{width:66px;font-size:21px;font-weight:bold;padding-left:7px!important;white-space:nowrap}
+.in{width:86px}
+.in-n{width:62px}
+.x{width:20px;text-align:center;font-size:22px;font-weight:bold}
+.ck{width:40px;text-align:center}
+.un{width:50px;font-size:18px;font-weight:bold;white-space:nowrap;padding-left:3px!important}
 
-input{width:100%;height:54px;margin:0;border:2px solid #444;border-radius:4px;background:#fff;
-  font-size:28px;font-weight:bold;padding:2px 8px;text-align:right;color:#000;
+input{width:100%;height:44px;margin:0;border:2px solid #444;border-radius:3px;background:#fff;
+  font-size:26px;font-weight:bold;padding:1px 5px;text-align:right;color:#000;
   font-family:Roboto,"Droid Sans",Arial,Helvetica,sans-serif;
   -webkit-appearance:none;-moz-appearance:textfield;appearance:none;outline:none;caret-color:transparent}
-input:focus{background:#fff6c4;border-color:#b40000;border-width:3px}
+input:focus{background:#fff6c4;border-color:#b40000}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
-/* Великий власний «прапорець» */
-.chk{display:inline-block;width:52px;height:52px;line-height:48px;border:3px solid #444;border-radius:5px;background:#fff;
-  font-size:34px;font-weight:bold;color:#fff;text-align:center;cursor:pointer}
+.chk{display:inline-block;width:32px;height:32px;line-height:28px;border:2px solid #444;border-radius:4px;background:#fff;
+  font-size:22px;font-weight:bold;color:#fff;text-align:center;cursor:pointer}
 .chk.on{background:#1565c0;border-color:#1565c0}
-/* перемикач кг / л */
-.tog{display:inline-block;width:110px;height:52px;line-height:48px;border:2px solid #444;border-radius:4px;background:#fff;
-  text-align:center;font-size:26px;font-weight:bold;cursor:pointer}
+.tog{display:inline-block;width:100%;height:44px;line-height:40px;border:2px solid #444;border-radius:3px;background:#fff;
+  text-align:center;font-size:24px;font-weight:bold;cursor:pointer}
 .tog:active,.tog.press{background:#ddd}
 
 .off .name,.off .hint,.off .un{color:#9a9a9a}
 .off input{color:#9a9a9a;border-color:#bbb}
-.error{display:none;padding:8px;color:#a00000;font-weight:bold;border-top:2px solid #a00000;font-size:21px;background:#fff0f0}
+.error{display:none;padding:5px 6px;color:#a00000;font-weight:bold;border-top:2px solid #a00000;font-size:20px;background:#fff0f0}
 
 /* Бігунок */
 .recipe{border:2px solid #444;background:#fff;padding:6px 8px 8px}
@@ -73,18 +70,16 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 
 /* Дуже вузькі старі телефони (320 px) */
 @media (max-width:340px){
-  body{font-size:20px}
   .title{font-size:26px;letter-spacing:0}
   .btn-cell{width:150px}.btn{width:146px;height:56px;line-height:52px;font-size:22px}
-  .name{font-size:23px}.hint{font-size:16px}.big-hint{font-size:20px}.section h2{font-size:21px}
-  .in{width:118px}.un{width:60px;font-size:19px}
-  input{font-size:25px;height:50px}
+  .name{font-size:21px}.hint{font-size:15px}.big-hint{font-size:18px}.section h2{font-size:20px}
+  .in{width:78px}.in-n{width:56px}.un{width:44px;font-size:16px}.ck{width:36px}
+  input{font-size:24px;height:42px}
   .recipe table td{font-size:20px}.recipe .r{font-size:21px}
   .recipe .head,.recipe .sub{font-size:21px}.recipe .meta{font-size:21px}
 }
-/* Ширші екрани — ще трохи більше */
 @media (min-width:420px){
-  .name{font-size:28px}.recipe table td{font-size:24px}.recipe .r{font-size:26px}
+  .name{font-size:25px}.recipe table td{font-size:24px}.recipe .r{font-size:26px}
 }
 </style>
 </head>
@@ -109,68 +104,34 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 
   <div class="section">
     <h2>1. Вихідні дані</h2>
-    <div class="item">
-      <table><tr><td class="name">Концентрація</td></tr></table>
-      <table class="line2"><tr><td class="hint big-hint"><span id="ratio"></span></td><td class="in"><input id="conc" type="number" min="0" step="1"></td><td class="un">%</td></tr></table>
-    </div>
-    <div class="item">
-      <table><tr><td class="name">Сильні сім'ї</td></tr></table>
-      <table class="line2"><tr><td class="in-n"><input id="n1" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v1" type="number" min="0" step="1"></td><td class="un">мл</td></tr></table>
-    </div>
-    <div class="item">
-      <table><tr><td class="name">Середні сім'ї</td></tr></table>
-      <table class="line2"><tr><td class="in-n"><input id="n2" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v2" type="number" min="0" step="1"></td><td class="un">мл</td></tr></table>
-    </div>
-    <div class="item">
-      <table><tr><td class="name">Слабкі сім'ї</td></tr></table>
-      <table class="line2"><tr><td class="in-n"><input id="n3" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v3" type="number" min="0" step="1"></td><td class="un">мл</td></tr></table>
-    </div>
+    <table class="ed">
+      <tr><td class="name">Концентрація<span id="ratio" class="hint big-hint"></span></td><td class="in"><input id="conc" type="number" min="0" step="1"></td><td class="ck"></td><td class="un">%</td></tr>
+    </table>
+    <table class="ed" style="border-top:1px solid #aaa">
+      <tr><td class="name" colspan="5"><span class="hint" style="font-size:18px">Сім'ї: кількість × мл</span></td></tr>
+      <tr><td class="name">Сильні</td><td class="in-n"><input id="n1" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v1" type="number" min="0" step="1"></td><td class="un">мл</td></tr>
+      <tr><td class="name">Середні</td><td class="in-n"><input id="n2" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v2" type="number" min="0" step="1"></td><td class="un">мл</td></tr>
+      <tr><td class="name">Слабкі</td><td class="in-n"><input id="n3" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v3" type="number" min="0" step="1"></td><td class="un">мл</td></tr>
+    </table>
     <div id="err" class="error"></div>
   </div>
 
   <div class="section">
     <h2>2. Добавки</h2>
-    <div class="item">
-      <table><tr><td class="name">Цукор</td><td style="width:118px;text-align:right"><span id="sugarUnit" class="tog">кг</span></td></tr></table>
-    </div>
-    <div class="sep"></div>
-    <div class="item">
-      <table><tr><td class="name">Вода для концентрату</td></tr></table>
-      <table class="line2"><tr><td class="hint"></td><td class="in"><input id="agVol" type="number" min="0" step="10"></td><td class="un">мл</td></tr></table>
-    </div>
-    <div class="item">
-      <table><tr><td class="name">Срібло</td></tr></table>
-      <table class="line2"><tr><td class="hint">макс. 1,2</td><td class="in"><input id="agRate" type="number" min="0" step="0.1"></td><td class="un">мг/л</td></tr></table>
-    </div>
-    <div class="item" id="row-cobalt">
-      <table><tr><td class="name">Кобальт чистий</td><td class="ck"><span id="cobaltOn" class="chk">✓</span></td></tr></table>
-      <table class="line2"><tr><td class="hint">реком. 4</td><td class="in"><input id="cobaltRate" type="number" min="0" step="0.1"></td><td class="un">мг/л</td></tr></table>
-    </div>
-    <div class="item" id="row-b12">
-      <table><tr><td class="name">Вітамін B12</td><td class="ck"><span id="b12On" class="chk">✓</span></td></tr></table>
-      <table class="line2"><tr><td class="hint">спорт. харчування</td><td class="in"><input id="b12Rate" type="number" min="0" step="10"></td><td class="un">мг/л</td></tr></table>
-    </div>
-    <div class="item" id="row-acid">
-      <table><tr><td class="name">Лимонна кислота</td><td class="ck"><span id="acidOn" class="chk">✓</span></td></tr></table>
-      <table class="line2"><tr><td class="hint">весна 3, осінь 0,5 макс.</td><td class="in"><input id="acidRate" type="number" min="0" step="0.1"></td><td class="un">г/кг</td></tr></table>
-    </div>
-    <div class="item" id="row-salt">
-      <table><tr><td class="name">Морська сіль</td><td class="ck"><span id="saltOn" class="chk">✓</span></td></tr></table>
-      <table class="line2"><tr><td class="hint">макс. 0,5; осінь 0,05</td><td class="in"><input id="saltRate" type="number" min="0" step="0.01"></td><td class="un">г/л</td></tr></table>
-    </div>
-    <div class="item" id="row-perga">
-      <table><tr><td class="name">Перга</td><td class="ck"><span id="pergaOn" class="chk">✓</span></td></tr></table>
-      <table class="line2"><tr><td class="hint">2–3 г/л макс.</td><td class="in"><input id="pergaRate" type="number" min="0" step="0.1"></td><td class="un">г/л</td></tr></table>
-    </div>
-    <div class="sep"></div>
-    <div class="item" id="row-kas">
-      <table><tr><td class="name">КАС-81</td><td class="ck"><span id="kasOn" class="chk">✓</span></td></tr></table>
-      <table class="line2"><tr><td class="hint">макс. 30</td><td class="in"><input id="kasRate" type="number" min="0" step="1"></td><td class="un">мл/л</td></tr></table>
-    </div>
-    <div class="item" id="row-prom">
-      <table><tr><td class="name">Promotor-L47</td><td class="ck"><span id="promOn" class="chk">✓</span></td></tr></table>
-      <table class="line2"><tr><td class="hint"></td><td class="in"><input id="promRate" type="number" min="0" step="1"></td><td class="un">мл/л</td></tr></table>
-    </div>
+    <table class="ed">
+      <tr><td class="name">Цукор</td><td class="in"><span id="sugarUnit" class="tog">кг</span></td><td class="ck"></td><td class="un"></td></tr>
+      <tr class="sep"><td colspan="4"></td></tr>
+      <tr><td class="name">Вода для концентрату</td><td class="in"><input id="agVol" type="number" min="0" step="10"></td><td class="ck"></td><td class="un">мл</td></tr>
+      <tr><td class="name">Срібло<span class="hint">макс. 1,2</span></td><td class="in"><input id="agRate" type="number" min="0" step="0.1"></td><td class="ck"></td><td class="un">мг/л</td></tr>
+      <tr id="row-cobalt"><td class="name">Кобальт<span class="hint">чистий, реком. 4</span></td><td class="in"><input id="cobaltRate" type="number" min="0" step="0.1"></td><td class="ck"><span id="cobaltOn" class="chk">✓</span></td><td class="un">мг/л</td></tr>
+      <tr id="row-b12"><td class="name">Вітамін B12<span class="hint">спорт. харчування</span></td><td class="in"><input id="b12Rate" type="number" min="0" step="10"></td><td class="ck"><span id="b12On" class="chk">✓</span></td><td class="un">мг/л</td></tr>
+      <tr id="row-acid"><td class="name">Лимонна к-та<span class="hint">весна 3, осінь 0,5</span></td><td class="in"><input id="acidRate" type="number" min="0" step="0.1"></td><td class="ck"><span id="acidOn" class="chk">✓</span></td><td class="un">г/кг</td></tr>
+      <tr id="row-salt"><td class="name">Морська сіль<span class="hint">макс. 0,5; осінь 0,05</span></td><td class="in"><input id="saltRate" type="number" min="0" step="0.01"></td><td class="ck"><span id="saltOn" class="chk">✓</span></td><td class="un">г/л</td></tr>
+      <tr id="row-perga"><td class="name">Перга<span class="hint">2–3 г/л макс.</span></td><td class="in"><input id="pergaRate" type="number" min="0" step="0.1"></td><td class="ck"><span id="pergaOn" class="chk">✓</span></td><td class="un">г/л</td></tr>
+      <tr class="sep"><td colspan="4"></td></tr>
+      <tr id="row-kas"><td class="name">КАС-81<span class="hint">макс. 30</span></td><td class="in"><input id="kasRate" type="number" min="0" step="1"></td><td class="ck"><span id="kasOn" class="chk">✓</span></td><td class="un">мл/л</td></tr>
+      <tr id="row-prom"><td class="name">Promotor-L47</td><td class="in"><input id="promRate" type="number" min="0" step="1"></td><td class="ck"><span id="promOn" class="chk">✓</span></td><td class="un">мл/л</td></tr>
+    </table>
   </div>
 </div>
 
@@ -343,7 +304,7 @@ function recipeHTML(f,r){
 /* ---------- живий перерахунок у редакторі ---------- */
 function refresh(){
   var f=readForm(), r=calc(f), e=check(f,r);
-  $('ratio').innerHTML=(f.conc>0&&f.conc<100)?'<span class="nw">'+ratioText(r.c)+'</span><br><span class="nw">'+fmt(r.V,2)+' л</span>':'';
+  $('ratio').innerHTML=(f.conc>0&&f.conc<100)?'<span class="nw">'+ratioText(r.c)+'</span> <span class="nw">'+fmt(r.V,2)+' л</span>':'';
   var box=$('err');
   box.style.display=e?'block':'none';
   box.innerHTML=e;
