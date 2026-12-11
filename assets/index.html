@@ -20,6 +20,10 @@ td{vertical-align:middle;padding:0}
 .top{margin:0 0 8px}
 .title{font-size:30px;font-weight:bold;color:#b40000;letter-spacing:1px}
 .btn-cell{width:170px;text-align:right}
+.prof-cell{width:54px;text-align:center;padding:0 4px!important}
+.fld.prof{width:46px;height:52px;line-height:48px;font-size:32px;text-align:center;padding:0;color:#1565c0;border-color:#1565c0}
+.fld.prof.act{line-height:46px}
+.prof-big{font-size:44px;font-weight:bold;color:#1565c0}
 .btn{display:inline-block;width:166px;height:60px;line-height:56px;border:2px solid #333;border-radius:6px;
   background:#e8e8e8;font-size:24px;font-weight:bold;text-align:center;cursor:pointer;color:#000}
 .btn:active,.btn.press{background:#bdbdbd}
@@ -80,7 +84,8 @@ body.kp-open .app{padding-bottom:250px}
 /* Дуже вузькі старі телефони (320 px) */
 @media (max-width:340px){
   .title{font-size:26px;letter-spacing:0}
-  .btn-cell{width:150px}.btn{width:146px;height:56px;line-height:52px;font-size:22px}
+  .btn-cell{width:140px}.btn{width:136px;height:56px;line-height:52px;font-size:21px}
+  .prof-cell{width:48px}.fld.prof{width:42px}.prof-big{font-size:38px}
   .name{font-size:21px}.hint{font-size:15px}.big-hint{font-size:18px}.section h2{font-size:20px}
   .in{width:78px}.in-n{width:56px}.un{width:44px;font-size:16px}.ck{width:36px}
   .fld{font-size:24px}
@@ -99,6 +104,7 @@ body.kp-open .app{padding-bottom:250px}
 <div id="view">
   <table class="top"><tr>
     <td class="title">БІГУНОК</td>
+    <td class="prof-cell"><span id="prof" class="fld prof">1</span></td>
     <td class="btn-cell"><span id="toEditor" class="btn">Редагувати</span></td>
   </tr></table>
   <div id="recipe" class="recipe"></div>
@@ -108,6 +114,7 @@ body.kp-open .app{padding-bottom:250px}
 <div id="editor" class="hidden">
   <table class="top"><tr>
     <td class="title">РЕЦЕПТ</td>
+    <td class="prof-cell"><span id="profEd" class="prof-big">1</span></td>
     <td class="btn-cell"><span id="toView" class="btn">Зберегти</span></td>
   </tr></table>
 
@@ -189,9 +196,25 @@ function setText(el,t){ if('textContent' in el) el.textContent=t; else el.innerT
 function getText(el){ return ('textContent' in el)?el.textContent:el.innerText; }
 
 /* ---------- зберігання ---------- */
+/* Профілі 1–4: кожен має свій збережений рецепт */
+var PROFILE_KEY = 'syrupProfileUA';
+var profile = 1;
+function clampProfile(p){ p=parseInt(p,10); if(isNaN(p)||p<1) p=1; if(p>4) p=4; return p; }
+function loadProfile(){
+  try{ profile=clampProfile(window.localStorage.getItem(PROFILE_KEY)); }catch(e){ profile=1; }
+}
+function setProfile(p){
+  profile=clampProfile(p);
+  try{ window.localStorage.setItem(PROFILE_KEY, String(profile)); }catch(e){}
+  setText($('prof'),String(profile)); setText($('profEd'),String(profile));
+}
+function storeKey(){ return STORE_KEY+'_p'+profile; }
 function load(){
   var s=null, data={}, k;
-  try{ s=window.localStorage.getItem(STORE_KEY); }catch(e){}
+  try{
+    s=window.localStorage.getItem(storeKey());
+    if(!s && profile===1) s=window.localStorage.getItem(STORE_KEY); // рецепт зі старої версії → профіль 1
+  }catch(e){}
   for(k in DEFAULTS) if(DEFAULTS.hasOwnProperty(k)) data[k]=DEFAULTS[k];
   if(s){
     try{
@@ -202,7 +225,7 @@ function load(){
   return data;
 }
 function save(data){
-  try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(data)); }catch(e){}
+  try{ window.localStorage.setItem(storeKey(), JSON.stringify(data)); }catch(e){}
 }
 
 /* ---------- числа ---------- */
@@ -347,6 +370,7 @@ function activate(el){
   },0);
 }
 function finish(el){
+  if(el.id==='prof'){ setText(el,String(profile)); removeClass(el,'act'); removeClass(el,'fresh'); return; }
   var t=getText(el);
   if(t===''||t===',') setText(el,'0');
   else if(t.charAt(t.length-1)===',') setText(el,t.slice(0,-1));
@@ -360,6 +384,14 @@ function closeKp(){
 }
 function key(k){
   if(!active) return;
+  if(active.id==='prof'){            // перемикач профілю: одна цифра 1–4
+    if(/^[0-9]$/.test(k)){
+      setProfile(k==='0'?1:k);
+      writeForm(load());
+      closeKp(); showView();
+    } else closeKp();
+    return;
+  }
   var t=getText(active);
   if(k==='ok'){ closeKp(); return; }
   if(k==='next'){
@@ -424,7 +456,9 @@ function onTap(el,fn){
 
 function init(){
   var i, cells;
+  loadProfile(); setProfile(profile);
   writeForm(load());
+  onTap($('prof'),function(){ activate($('prof')); });
   for(i=0;i<NUM_IDS.length;i++) (function(el){ onTap(el,function(){ activate(el); }); })($(NUM_IDS[i]));
   for(i=0;i<CHK_IDS.length;i++) (function(id){
     onTap($(id),function(){ setChk(id,!isOn(id)); refresh(); });
