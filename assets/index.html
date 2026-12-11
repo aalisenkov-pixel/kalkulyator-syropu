@@ -40,13 +40,22 @@ td{vertical-align:middle;padding:0}
 .ck{width:40px;text-align:center}
 .un{width:50px;font-size:18px;font-weight:bold;white-space:nowrap;padding-left:3px!important}
 
-input{width:100%;height:44px;margin:0;border:2px solid #444;border-radius:3px;background:#fff;
-  font-size:26px;font-weight:bold;padding:1px 5px;text-align:right;color:#000;
-  font-family:Roboto,"Droid Sans",Arial,Helvetica,sans-serif;
-  -webkit-appearance:none;-moz-appearance:textfield;appearance:none;outline:none;caret-color:transparent}
-input:focus{background:#fff6c4;border-color:#b40000}
-input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.fld{display:block;width:100%;height:44px;line-height:40px;margin:0;border:2px solid #444;border-radius:3px;background:#fff;
+  font-size:26px;font-weight:bold;padding:0 5px;text-align:right;color:#000;white-space:nowrap;overflow:hidden;cursor:pointer}
+.fld.act{background:#fff6c4;border-color:#b40000;border-width:3px;line-height:38px;padding:0 4px}
+.fld.act.fresh{background:#1565c0;color:#fff}
 
+/* Власна цифрова клавіатура */
+#kp{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#555;padding:3px;display:none}
+#kp.show{display:block}
+#kp table{border-collapse:separate;border-spacing:3px;width:100%;max-width:640px;margin:0 auto}
+#kp td{height:54px;background:#f2f2f2;border-radius:5px;text-align:center;font-size:30px;font-weight:bold;color:#000;cursor:pointer}
+#kp td.press{background:#9e9e9e}
+#kp td.fn{background:#d6d6d6;font-size:24px}
+#kp td[data-k=","]{font-size:40px;line-height:40px}
+#kp td.ok{background:#2e7d32;color:#fff;font-size:24px}
+#kp td.ok.press{background:#1b5e20}
+body.kp-open .app{padding-bottom:250px}
 .chk{display:inline-block;width:32px;height:32px;line-height:28px;border:2px solid #444;border-radius:4px;background:#fff;
   font-size:22px;font-weight:bold;color:#fff;text-align:center;cursor:pointer}
 .chk.on{background:#1565c0;border-color:#1565c0}
@@ -55,7 +64,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
 .tog:active,.tog.press{background:#ddd}
 
 .off .name,.off .hint,.off .un{color:#9a9a9a}
-.off input{color:#9a9a9a;border-color:#bbb}
+.off .fld{color:#9a9a9a;border-color:#bbb}
 .error{display:none;padding:5px 6px;color:#a00000;font-weight:bold;border-top:2px solid #a00000;font-size:20px;background:#fff0f0}
 
 /* Бігунок */
@@ -74,7 +83,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
   .btn-cell{width:150px}.btn{width:146px;height:56px;line-height:52px;font-size:22px}
   .name{font-size:21px}.hint{font-size:15px}.big-hint{font-size:18px}.section h2{font-size:20px}
   .in{width:78px}.in-n{width:56px}.un{width:44px;font-size:16px}.ck{width:36px}
-  input{font-size:24px;height:42px}
+  .fld{font-size:24px}
   .recipe table td{font-size:20px}.recipe .r{font-size:21px}
   .recipe .head,.recipe .sub{font-size:21px}.recipe .meta{font-size:21px}
 }
@@ -105,13 +114,13 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
   <div class="section">
     <h2>1. Вихідні дані</h2>
     <table class="ed">
-      <tr><td class="name">Концентрація<span id="ratio" class="hint big-hint"></span></td><td class="in"><input id="conc" type="number" min="0" step="1"></td><td class="ck"></td><td class="un">%</td></tr>
+      <tr id="row-conc"><td class="name">Концентрація<span id="ratio" class="hint big-hint"></span></td><td class="in"><span id="conc" class="fld"></span></td><td class="ck"></td><td class="un">%</td></tr>
     </table>
     <table class="ed" style="border-top:1px solid #aaa">
       <tr><td class="name" colspan="5"><span class="hint" style="font-size:18px">Сім'ї: кількість × мл</span></td></tr>
-      <tr><td class="name">Сильні</td><td class="in-n"><input id="n1" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v1" type="number" min="0" step="1"></td><td class="un">мл</td></tr>
-      <tr><td class="name">Середні</td><td class="in-n"><input id="n2" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v2" type="number" min="0" step="1"></td><td class="un">мл</td></tr>
-      <tr><td class="name">Слабкі</td><td class="in-n"><input id="n3" type="number" min="0" step="1"></td><td class="x">×</td><td class="in"><input id="v3" type="number" min="0" step="1"></td><td class="un">мл</td></tr>
+      <tr><td class="name">Сильні</td><td class="in-n"><span id="n1" class="fld"></span></td><td class="x">×</td><td class="in"><span id="v1" class="fld"></span></td><td class="un">мл</td></tr>
+      <tr><td class="name">Середні</td><td class="in-n"><span id="n2" class="fld"></span></td><td class="x">×</td><td class="in"><span id="v2" class="fld"></span></td><td class="un">мл</td></tr>
+      <tr><td class="name">Слабкі</td><td class="in-n"><span id="n3" class="fld"></span></td><td class="x">×</td><td class="in"><span id="v3" class="fld"></span></td><td class="un">мл</td></tr>
     </table>
     <div id="err" class="error"></div>
   </div>
@@ -119,40 +128,47 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appear
   <div class="section">
     <h2>2. Добавки</h2>
     <table class="ed">
-      <tr><td class="name">Цукор</td><td class="in"><span id="sugarUnit" class="tog">кг</span></td><td class="ck"></td><td class="un"></td></tr>
+      <tr id="row-sugar"><td class="name">Цукор</td><td class="in"><span id="sugarUnit" class="tog">кг</span></td><td class="ck"><span id="sugarOn" class="chk">✓</span></td><td class="un"></td></tr>
       <tr class="sep"><td colspan="4"></td></tr>
-      <tr><td class="name">Вода для концентрату</td><td class="in"><input id="agVol" type="number" min="0" step="10"></td><td class="ck"></td><td class="un">мл</td></tr>
-      <tr><td class="name">Срібло<span class="hint">макс. 1,2</span></td><td class="in"><input id="agRate" type="number" min="0" step="0.1"></td><td class="ck"></td><td class="un">мг/л</td></tr>
-      <tr id="row-cobalt"><td class="name">Кобальт<span class="hint">чистий, реком. 4</span></td><td class="in"><input id="cobaltRate" type="number" min="0" step="0.1"></td><td class="ck"><span id="cobaltOn" class="chk">✓</span></td><td class="un">мг/л</td></tr>
-      <tr id="row-b12"><td class="name">Вітамін B12<span class="hint">спорт. харчування</span></td><td class="in"><input id="b12Rate" type="number" min="0" step="10"></td><td class="ck"><span id="b12On" class="chk">✓</span></td><td class="un">мг/л</td></tr>
-      <tr id="row-acid"><td class="name">Лимонна к-та<span class="hint">весна 3, осінь 0,5</span></td><td class="in"><input id="acidRate" type="number" min="0" step="0.1"></td><td class="ck"><span id="acidOn" class="chk">✓</span></td><td class="un">г/кг</td></tr>
-      <tr id="row-salt"><td class="name">Морська сіль<span class="hint">макс. 0,5; осінь 0,05</span></td><td class="in"><input id="saltRate" type="number" min="0" step="0.01"></td><td class="ck"><span id="saltOn" class="chk">✓</span></td><td class="un">г/л</td></tr>
-      <tr id="row-perga"><td class="name">Перга<span class="hint">2–3 г/л макс.</span></td><td class="in"><input id="pergaRate" type="number" min="0" step="0.1"></td><td class="ck"><span id="pergaOn" class="chk">✓</span></td><td class="un">г/л</td></tr>
+      <tr id="row-agVol"><td class="name">Вода для концентрату</td><td class="in"><span id="agVol" class="fld"></span></td><td class="ck"><span id="agVolOn" class="chk">✓</span></td><td class="un">мл</td></tr>
+      <tr id="row-agRate"><td class="name">Срібло<span class="hint">макс. 1,2</span></td><td class="in"><span id="agRate" class="fld"></span></td><td class="ck"><span id="agRateOn" class="chk">✓</span></td><td class="un">мг/л</td></tr>
+      <tr id="row-cobalt"><td class="name">Кобальт<span class="hint">чистий, реком. 4</span></td><td class="in"><span id="cobaltRate" class="fld"></span></td><td class="ck"><span id="cobaltOn" class="chk">✓</span></td><td class="un">мг/л</td></tr>
+      <tr id="row-b12"><td class="name">Вітамін B12<span class="hint">спорт. харчування</span></td><td class="in"><span id="b12Rate" class="fld"></span></td><td class="ck"><span id="b12On" class="chk">✓</span></td><td class="un">мг/л</td></tr>
+      <tr id="row-acid"><td class="name">Лимонна к-та<span class="hint">весна 3, осінь 0,5</span></td><td class="in"><span id="acidRate" class="fld"></span></td><td class="ck"><span id="acidOn" class="chk">✓</span></td><td class="un">г/кг</td></tr>
+      <tr id="row-salt"><td class="name">Морська сіль<span class="hint">макс. 0,5; осінь 0,05</span></td><td class="in"><span id="saltRate" class="fld"></span></td><td class="ck"><span id="saltOn" class="chk">✓</span></td><td class="un">г/л</td></tr>
+      <tr id="row-perga"><td class="name">Перга<span class="hint">2–3 г/л макс.</span></td><td class="in"><span id="pergaRate" class="fld"></span></td><td class="ck"><span id="pergaOn" class="chk">✓</span></td><td class="un">г/л</td></tr>
       <tr class="sep"><td colspan="4"></td></tr>
-      <tr id="row-kas"><td class="name">КАС-81<span class="hint">макс. 30</span></td><td class="in"><input id="kasRate" type="number" min="0" step="1"></td><td class="ck"><span id="kasOn" class="chk">✓</span></td><td class="un">мл/л</td></tr>
-      <tr id="row-prom"><td class="name">Promotor-L47</td><td class="in"><input id="promRate" type="number" min="0" step="1"></td><td class="ck"><span id="promOn" class="chk">✓</span></td><td class="un">мл/л</td></tr>
+      <tr id="row-kas"><td class="name">КАС-81<span class="hint">макс. 30</span></td><td class="in"><span id="kasRate" class="fld"></span></td><td class="ck"><span id="kasOn" class="chk">✓</span></td><td class="un">мл/л</td></tr>
+      <tr id="row-prom"><td class="name">Promotor-L47</td><td class="in"><span id="promRate" class="fld"></span></td><td class="ck"><span id="promOn" class="chk">✓</span></td><td class="un">мл/л</td></tr>
     </table>
   </div>
 </div>
 
 </div>
+<div id="kp"><table>
+  <tr><td data-k="7">7</td><td data-k="8">8</td><td data-k="9">9</td><td data-k="del" class="fn">⌫</td></tr>
+  <tr><td data-k="4">4</td><td data-k="5">5</td><td data-k="6">6</td><td data-k="," class="fn">,</td></tr>
+  <tr><td data-k="1">1</td><td data-k="2">2</td><td data-k="3">3</td><td data-k="0">0</td></tr>
+  <tr><td data-k="next" class="fn" colspan="2">Далі ▼</td><td data-k="ok" class="ok" colspan="2">Готово</td></tr>
+</table></div>
+
 
 
 <script>
-/* Увесь код — старий JavaScript (ES5): без стрілочних функцій, let/const, шаблонних рядків,
-   щоб працював у вбудованому браузері Android 4.x. */
+/* Увесь код — старий JavaScript (ES5), щоб працював у вбудованому браузері Android 4.x. */
 (function(){
 "use strict";
 
 var STORE_KEY = 'syrupRecipeUA';
 var IONATOR_MG_PER_MIN = 0.5;          // продуктивність іонатора, мг/хв
 var COBALT_SHARE = 0.20965;            // частка кобальту в CoSO4·7H2O
-var SUGAR_L_PER_KG = 1.153;            // перерахунок цукру кг → л (як у попередній версії)
+var SUGAR_L_PER_KG = 1.153;            // перерахунок цукру кг → л
+var MAXLEN = 7;                        // максимум символів у полі
 
 var DEFAULTS = {
   conc:60, n1:18, v1:917, n2:0, v2:0, n3:0, v3:0,
-  sugarUnit:'kg',
-  agVol:100, agRate:0.1,
+  sugarUnit:'kg', sugarOn:true,
+  agVol:100, agVolOn:true, agRate:0.1, agRateOn:true,
   kasRate:30, kasOn:true,
   promRate:5, promOn:false,
   b12Rate:500, b12On:false,
@@ -161,20 +177,21 @@ var DEFAULTS = {
   cobaltRate:4, cobaltOn:false,
   saltRate:0.05, saltOn:false
 };
-var NUM_IDS = ['conc','n1','v1','n2','v2','n3','v3','agVol','agRate','kasRate','promRate','b12Rate','pergaRate','acidRate','cobaltRate','saltRate'];
-var CHK_IDS = ['kasOn','promOn','b12On','pergaOn','acidOn','cobaltOn','saltOn'];
+var NUM_IDS = ['conc','n1','v1','n2','v2','n3','v3','agVol','agRate','cobaltRate','b12Rate','acidRate','saltRate','pergaRate','kasRate','promRate'];
+var CHK_IDS = ['sugarOn','agVolOn','agRateOn','kasOn','promOn','b12On','pergaOn','acidOn','cobaltOn','saltOn'];
 
 function $(id){ return document.getElementById(id); }
 function hasClass(el,c){ return (' '+el.className+' ').indexOf(' '+c+' ')>=0; }
 function addClass(el,c){ if(!hasClass(el,c)) el.className=(el.className+' '+c).replace(/^\s+/,''); }
 function removeClass(el,c){ el.className=(' '+el.className+' ').replace(' '+c+' ',' ').replace(/^\s+|\s+$/g,''); }
 function setClass(el,c,on){ if(on) addClass(el,c); else removeClass(el,c); }
+function setText(el,t){ if('textContent' in el) el.textContent=t; else el.innerText=t; }
+function getText(el){ return ('textContent' in el)?el.textContent:el.innerText; }
 
-/* ---------- зберігання (localStorage може бути недоступний) ---------- */
+/* ---------- зберігання ---------- */
 function load(){
-  var s=null;
+  var s=null, data={}, k;
   try{ s=window.localStorage.getItem(STORE_KEY); }catch(e){}
-  var data={}, k;
   for(k in DEFAULTS) if(DEFAULTS.hasOwnProperty(k)) data[k]=DEFAULTS[k];
   if(s){
     try{
@@ -194,18 +211,15 @@ function parseNum(v){
   var n=parseFloat(v);
   return (isNaN(n)||n<0)?0:n;
 }
-function num(id){ return parseNum($(id).value); }
-// формат з комою та без зайвих нулів
-function fmt(x,d){
+function num(id){ return parseNum(getText($(id))); }
+function fmt(x,d){            // кома, без зайвих нулів
   if(d===undefined) d=3;
   var s=Number(x).toFixed(d);
   if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,'');
   if(s==='-0') s='0';
   return s.replace('.', ',');
 }
-// фіксована кількість знаків (для заголовка)
 function fix(x,d){ return Number(x).toFixed(d).replace('.', ','); }
-
 function density(c){ return 1.3095553 + (c-60)*0.0052467; } // з таблиці Excel, г/мл
 
 /* ---------- стан полів ---------- */
@@ -219,43 +233,48 @@ function readForm(){
 }
 function writeForm(d){
   var i;
-  for(i=0;i<NUM_IDS.length;i++) $(NUM_IDS[i]).value=String(d[NUM_IDS[i]]);
+  for(i=0;i<NUM_IDS.length;i++) setText($(NUM_IDS[i]), fmt(parseNum(d[NUM_IDS[i]]),4));
   for(i=0;i<CHK_IDS.length;i++) setChk(CHK_IDS[i], !!d[CHK_IDS[i]]);
   setSugarUnit(d.sugarUnit);
 }
 function setChk(id,on){
   setClass($(id),'on',on);
-  var row=$('row-'+id.replace('On',''));
+  var row=$('row-'+id.replace(/On$/,''));
   if(row) setClass(row,'off',!on);
+  if(id==='sugarOn') setClass($('row-conc'),'off',!on);
 }
 function setSugarUnit(u){
   u=(u==='l')?'l':'kg';
   var el=$('sugarUnit');
   el.setAttribute('data-v',u);
-  el.innerHTML=(u==='l')?'л':'кг';
+  setText(el,(u==='l')?'л':'кг');
 }
 
 /* ---------- розрахунок ---------- */
 function calc(f){
   var c=Math.min(84,Math.max(1,Math.round(f.conc)||60));
-  var r={c:c};
-  r.V=(f.n1*f.v1+f.n2*f.v2+f.n3*f.v3)/1000;          // л сиропу
-  r.mass=r.V*density(c);                               // кг сиропу
-  r.sugar=r.mass*c/100;                                // кг цукру
-  r.kas =f.kasOn ?r.V*f.kasRate :0;                    // мл
-  r.prom=f.promOn?r.V*f.promRate:0;                    // мл
-  r.agVol=f.agVol;                                     // мл
-  r.water=r.mass-r.sugar-(r.agVol+r.kas+r.prom)/1000;  // л
-  r.b12   =f.b12On   ?r.V*f.b12Rate/1000:0;            // г
-  r.perga =f.pergaOn ?r.V*f.pergaRate:0;               // г
-  r.acid  =f.acidOn  ?r.sugar*f.acidRate:0;            // г
+  var r={c:c, sugarOn:!!f.sugarOn};
+  r.V=(f.n1*f.v1+f.n2*f.v2+f.n3*f.v3)/1000;            // л готового
+  if(r.sugarOn){
+    r.mass=r.V*density(c);                               // кг сиропу
+    r.sugar=r.mass*c/100;                                // кг цукру
+  } else {
+    r.mass=r.V;                                          // просто вода
+    r.sugar=0;
+  }
+  r.kas =f.kasOn ?r.V*f.kasRate :0;                      // мл
+  r.prom=f.promOn?r.V*f.promRate:0;                      // мл
+  r.agVol=f.agVolOn?f.agVol:0;                           // мл
+  r.water=r.mass-r.sugar-(r.agVol+r.kas+r.prom)/1000;    // л
+  r.b12   =f.b12On   ?r.V*f.b12Rate/1000:0;              // г
+  r.perga =f.pergaOn ?r.V*f.pergaRate:0;                 // г
+  r.acid  =f.acidOn  ?r.sugar*f.acidRate:0;              // г (на кг цукру)
   r.cobalt=f.cobaltOn?r.V*f.cobaltRate/1000/COBALT_SHARE:0; // г CoSO4·7H2O
-  r.salt  =f.saltOn  ?r.V*f.saltRate:0;                // г
-  r.exposure=Math.round(r.V*f.agRate/IONATOR_MG_PER_MIN*60); // сек
+  r.salt  =f.saltOn  ?r.V*f.saltRate:0;                  // г
+  r.exposure=f.agRateOn?Math.round(r.V*f.agRate/IONATOR_MG_PER_MIN*60):0; // сек
   return r;
 }
 function ratioText(c){ return '['+fix(c/(100-c),2)+' : 1]'; }
-
 function check(f,r){
   if(r.V<=0) return 'Введіть хоча б одну групу сімей.';
   if(r.water<0) return 'Розрахункова вода вийшла від’ємною. Перевірте об’єми та добавки.';
@@ -265,34 +284,34 @@ function check(f,r){
 /* ---------- бігунок ---------- */
 function line(l,v){ return '<tr><td>'+l+'</td><td class="r">'+v+'</td></tr>'; }
 function recipeHTML(f,r){
-  var h=[], sugar, fam=[];
-  sugar=(f.sugarUnit==='l')?fmt(r.sugar*SUGAR_L_PER_KG,3)+' л':fmt(r.sugar,3)+' кг';
-  h.push('<div class="head">Рецепт збагаченого сиропу<span class="meta">'+fix(r.V,2)+' л &nbsp; '+r.c+'% '+ratioText(r.c)+'</span></div>');
+  var h=[], conc=[], liq=[], fam=[], sugar;
+  if(r.sugarOn) h.push('<div class="head">Рецепт збагаченого сиропу<span class="meta">'+fix(r.V,2)+' л &nbsp; '+r.c+'% '+ratioText(r.c)+'</span></div>');
+  else          h.push('<div class="head">Збагачена вода<span class="meta">'+fix(r.V,2)+' л</span></div>');
   var err=check(f,r);
   if(err) return h.join('')+'<div class="sub" style="color:#a00000">'+err+'</div>';
 
   h.push('<div class="sub">Приготування</div><table>');
   h.push(line('М’яка вода',fmt(r.water,3)+' л'));
-  h.push(line('Цукор',sugar));
+  if(r.sugarOn){
+    sugar=(f.sugarUnit==='l')?fmt(r.sugar*SUGAR_L_PER_KG,3)+' л':fmt(r.sugar,3)+' кг';
+    h.push(line('Цукор',sugar));
+  }
   h.push('</table>');
 
   // концентрат: вода + срібління + сухі добавки
-  h.push('<div class="block"><table>');
-  h.push(line('Вода для концентрату',fmt(r.agVol,0)+' мл'));
-  h.push(line('Срібління ('+fmt(f.agRate,2)+' мг/л)',r.exposure+' сек'));
-  if(r.cobalt>0) h.push(line('Кобальт (CoSO₄·7H₂O)',fmt(r.cobalt,3)+' г'));
-  if(r.b12>0)    h.push(line('Вітамін B12',fmt(r.b12,2)+' г'));
-  if(r.acid>0)   h.push(line('Лимонна кислота',fmt(r.acid,2)+' г'));
-  if(r.salt>0)   h.push(line('Морська сіль',fmt(r.salt,2)+' г'));
-  if(r.perga>0)  h.push(line('Перга',fmt(r.perga,1)+' г'));
-  h.push('</table></div>');
+  if(r.agVol>0)    conc.push(line('Вода для концентрату',fmt(r.agVol,0)+' мл'));
+  if(r.exposure>0) conc.push(line('Срібління ('+fmt(f.agRate,2)+' мг/л)',r.exposure+' сек'));
+  if(r.cobalt>0)   conc.push(line('Кобальт (CoSO₄·7H₂O)',fmt(r.cobalt,3)+' г'));
+  if(r.b12>0)      conc.push(line('Вітамін B12',fmt(r.b12,2)+' г'));
+  if(r.acid>0)     conc.push(line('Лимонна кислота',fmt(r.acid,2)+' г'));
+  if(r.salt>0)     conc.push(line('Морська сіль',fmt(r.salt,2)+' г'));
+  if(r.perga>0)    conc.push(line('Перга',fmt(r.perga,1)+' г'));
+  if(conc.length)  h.push('<div class="block"><table>'+conc.join('')+'</table></div>');
+
   // розчини — вливаються прямо в сироп
-  if(r.kas>0||r.prom>0){
-    h.push('<div class="block"><table>');
-    if(r.kas>0)  h.push(line('КАС-81',fmt(r.kas,0)+' мл'));
-    if(r.prom>0) h.push(line('Promotor-L47',fmt(r.prom,0)+' мл'));
-    h.push('</table></div>');
-  }
+  if(r.kas>0)  liq.push(line('КАС-81',fmt(r.kas,0)+' мл'));
+  if(r.prom>0) liq.push(line('Promotor-L47',fmt(r.prom,0)+' мл'));
+  if(liq.length) h.push('<div class="block"><table>'+liq.join('')+'</table></div>');
 
   if(f.n1>0) fam.push(line('Сильні: '+fmt(f.n1,0)+' × '+fmt(f.v1,0)+' мл',fmt(f.n1*f.v1/1000,3)+' л'));
   if(f.n2>0) fam.push(line('Середні: '+fmt(f.n2,0)+' × '+fmt(f.v2,0)+' мл',fmt(f.n2*f.v2/1000,3)+' л'));
@@ -304,11 +323,64 @@ function recipeHTML(f,r){
 /* ---------- живий перерахунок у редакторі ---------- */
 function refresh(){
   var f=readForm(), r=calc(f), e=check(f,r);
-  $('ratio').innerHTML=(f.conc>0&&f.conc<100)?'<span class="nw">'+ratioText(r.c)+'</span> <span class="nw">'+fmt(r.V,2)+' л</span>':'';
+  $('ratio').innerHTML=(r.sugarOn?'<span class="nw">'+ratioText(r.c)+'</span> ':'')+'<span class="nw">'+fmt(r.V,2)+' л</span>';
   var box=$('err');
   box.style.display=e?'block':'none';
   box.innerHTML=e;
   return e;
+}
+
+/* ---------- власна клавіатура ---------- */
+var active=null, fresh=false;
+function fieldList(){ var a=[],i; for(i=0;i<NUM_IDS.length;i++) a.push($(NUM_IDS[i])); return a; }
+function activate(el){
+  if(active) finish(active);
+  active=el; fresh=true;
+  addClass(el,'act'); addClass(el,'fresh');
+  addClass($('kp'),'show'); addClass(document.body,'kp-open');
+  // щоб поле не ховалося під клавіатурою
+  setTimeout(function(){
+    var rc=el.getBoundingClientRect(), kh=$('kp').offsetHeight||240;
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    if(rc.bottom>vh-kh-8) window.scrollBy(0, rc.bottom-(vh-kh-8)+10);
+    else if(rc.top<4) window.scrollBy(0, rc.top-10);
+  },0);
+}
+function finish(el){
+  var t=getText(el);
+  if(t===''||t===',') setText(el,'0');
+  else if(t.charAt(t.length-1)===',') setText(el,t.slice(0,-1));
+  removeClass(el,'act'); removeClass(el,'fresh');
+}
+function closeKp(){
+  if(active) finish(active);
+  active=null;
+  removeClass($('kp'),'show'); removeClass(document.body,'kp-open');
+  refresh();
+}
+function key(k){
+  if(!active) return;
+  var t=getText(active);
+  if(k==='ok'){ closeKp(); return; }
+  if(k==='next'){
+    var a=fieldList(), i;
+    for(i=0;i<a.length;i++) if(a[i]===active) break;
+    if(i<a.length-1) activate(a[i+1]); else closeKp();
+    refresh(); return;
+  }
+  if(k==='del'){ t=fresh?'':t.slice(0,-1); }
+  else if(k===','){
+    if(fresh) t='0,';
+    else if(t.indexOf(',')<0 && t.length<MAXLEN) t=(t===''?'0':t)+',';
+  }
+  else { // цифра
+    if(fresh) t='';
+    if(t==='0') t='';
+    if(t.length<MAXLEN) t+=k;
+  }
+  fresh=false; removeClass(active,'fresh');
+  setText(active,t);
+  refresh();
 }
 
 /* ---------- екрани ---------- */
@@ -329,14 +401,20 @@ function openEditor(){
 }
 function onHash(){
   if(location.hash==='#edit') showEditor();
-  else { writeForm(load()); showView(); }
+  else { closeKp(); writeForm(load()); showView(); }
 }
 
 /* Дотик: швидке спрацювання без затримки 300 мс на старих телефонах */
 function onTap(el,fn){
-  var moved=false, touched=false;
-  el.addEventListener('touchstart',function(){ moved=false; touched=true; addClass(el,'press'); },false);
-  el.addEventListener('touchmove',function(){ moved=true; removeClass(el,'press'); },false);
+  var moved=false, touched=false, sx=0, sy=0;
+  el.addEventListener('touchstart',function(ev){
+    moved=false; touched=true; addClass(el,'press');
+    var t=ev.touches&&ev.touches[0]; if(t){ sx=t.clientX; sy=t.clientY; }
+  },false);
+  el.addEventListener('touchmove',function(ev){
+    var t=ev.touches&&ev.touches[0];
+    if(!t || Math.abs(t.clientX-sx)>10 || Math.abs(t.clientY-sy)>10){ moved=true; removeClass(el,'press'); }
+  },false);
   el.addEventListener('touchend',function(ev){
     removeClass(el,'press');
     if(!moved){ ev.preventDefault(); fn(); }
@@ -344,38 +422,33 @@ function onTap(el,fn){
   el.addEventListener('click',function(){ if(!touched) fn(); touched=false; },false);
 }
 
-/* Тикнув у поле — весь текст виділився, нові цифри замінюють старі */
-function selectAll(inp){
-  try{ inp.select(); }catch(e){}
-  try{ inp.setSelectionRange(0,9999); }catch(e){}
-}
-function bindInput(inp){
-  inp.addEventListener('focus',function(){ selectAll(inp); setTimeout(function(){ selectAll(inp); },30); },false);
-  inp.addEventListener('mouseup',function(ev){ ev.preventDefault(); },false);
-  inp.addEventListener('input',refresh,false);
-  inp.addEventListener('change',refresh,false);
-  inp.addEventListener('keyup',function(ev){
-    if(ev.keyCode===13) inp.blur(); else refresh();
-  },false);
-  inp.addEventListener('blur',function(){
-    if(String(inp.value).replace(/\s/g,'')==='') inp.value='0';
-    refresh();
-  },false);
-}
-
 function init(){
-  var i;
+  var i, cells;
   writeForm(load());
-  for(i=0;i<NUM_IDS.length;i++) bindInput($(NUM_IDS[i]));
+  for(i=0;i<NUM_IDS.length;i++) (function(el){ onTap(el,function(){ activate(el); }); })($(NUM_IDS[i]));
   for(i=0;i<CHK_IDS.length;i++) (function(id){
     onTap($(id),function(){ setChk(id,!isOn(id)); refresh(); });
   })(CHK_IDS[i]);
   onTap($('sugarUnit'),function(){
     setSugarUnit($('sugarUnit').getAttribute('data-v')==='l'?'kg':'l');
   });
+  cells=$('kp').getElementsByTagName('td');
+  for(i=0;i<cells.length;i++) (function(td){
+    onTap(td,function(){ key(td.getAttribute('data-k')); });
+  })(cells[i]);
+  // клавіатура комп'ютера (для перевірки на ПК)
+  document.addEventListener('keydown',function(ev){
+    if(!active) return;
+    var c=ev.keyCode, k=null;
+    if(c>=48&&c<=57) k=String(c-48); else if(c>=96&&c<=105) k=String(c-96);
+    else if(c===188||c===190||c===110) k=','; else if(c===8) k='del';
+    else if(c===13) k='ok'; else if(c===9) k='next';
+    if(k){ ev.preventDefault(); key(k); }
+  },false);
+
   onTap($('toEditor'),openEditor);
   onTap($('toView'),function(){
-    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    closeKp();
     var f=readForm(), e=check(f,calc(f));
     if(e){ refresh(); return; }
     f.conc=calc(f).c;
