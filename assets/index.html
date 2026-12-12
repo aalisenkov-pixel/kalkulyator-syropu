@@ -23,6 +23,14 @@ td{vertical-align:middle;padding:0}
 .prof-cell{width:54px;text-align:center;padding:0 4px!important}
 .fld.prof{width:46px;height:52px;line-height:48px;font-size:32px;text-align:center;padding:0;color:#1565c0;border-color:#1565c0}
 .fld.prof.act{line-height:46px}
+#pmo{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;display:none}
+#pmo.show{display:block}
+#pm{position:absolute;width:76px;background:#fff;border:3px solid #1565c0;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#pm div{height:60px;line-height:60px;text-align:center;font-size:34px;font-weight:bold;color:#000;border-top:1px solid #bbb;cursor:pointer}
+#pm div:first-child{border-top:0}
+#pm div.cur{background:#1565c0;color:#fff}
+#pm div.press{background:#9e9e9e}
+.fld.prof:after{content:" \25BE";font-size:18px}
 .prof-big{font-size:44px;font-weight:bold;color:#1565c0}
 .btn{display:inline-block;width:166px;height:60px;line-height:56px;border:2px solid #333;border-radius:6px;
   background:#e8e8e8;font-size:24px;font-weight:bold;text-align:center;cursor:pointer;color:#000}
@@ -152,6 +160,7 @@ body.kp-open .app{padding-bottom:250px}
 </div>
 
 </div>
+<div id="pmo"><div id="pm"><div data-p="1">1</div><div data-p="2">2</div><div data-p="3">3</div><div data-p="4">4</div></div></div>
 <div id="kp"><table>
   <tr><td data-k="7">7</td><td data-k="8">8</td><td data-k="9">9</td><td data-k="del" class="fn">⌫</td></tr>
   <tr><td data-k="4">4</td><td data-k="5">5</td><td data-k="6">6</td><td data-k="," class="fn">,</td></tr>
@@ -415,6 +424,17 @@ function key(k){
   refresh();
 }
 
+/* ---------- випадне меню профілів ---------- */
+function openMenu(){
+  if(active) closeKp();
+  var rc=$('prof').getBoundingClientRect(), m=$('pm'), d=m.getElementsByTagName('div'), i;
+  for(i=0;i<d.length;i++) setClass(d[i],'cur',parseInt(d[i].getAttribute('data-p'),10)===profile);
+  m.style.left=Math.max(2,Math.round(rc.left+rc.width/2-38))+'px';
+  m.style.top=Math.round(rc.bottom+2)+'px';
+  addClass($('pmo'),'show');
+}
+function closeMenu(){ removeClass($('pmo'),'show'); }
+
 /* ---------- екрани ---------- */
 function showView(){
   var f=readForm();
@@ -458,7 +478,14 @@ function init(){
   var i, cells;
   loadProfile(); setProfile(profile);
   writeForm(load());
-  onTap($('prof'),function(){ activate($('prof')); });
+  onTap($('prof'),openMenu);
+  onTap($('pmo'),function(){ closeMenu(); });
+  var pi=$('pm').getElementsByTagName('div');
+  for(i=0;i<pi.length;i++) (function(d){
+    onTap(d,function(){
+      setProfile(d.getAttribute('data-p')); writeForm(load()); closeMenu(); showView();
+    });
+  })(pi[i]);
   for(i=0;i<NUM_IDS.length;i++) (function(el){ onTap(el,function(){ activate(el); }); })($(NUM_IDS[i]));
   for(i=0;i<CHK_IDS.length;i++) (function(id){
     onTap($(id),function(){ setChk(id,!isOn(id)); refresh(); });
