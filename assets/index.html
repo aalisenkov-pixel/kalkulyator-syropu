@@ -62,8 +62,10 @@ td{vertical-align:middle;padding:0}
   font-size:26px;font-weight:bold;padding:0 5px;text-align:right;color:#000;white-space:nowrap;overflow:hidden;cursor:pointer}
 .fld.act{background:#fff6c4;border-color:#b40000;border-width:3px;line-height:38px;padding:0 4px}
 .fld.act.fresh{background:#1565c0;color:#fff}
-.fld.txt,.fld.sel{height:auto;min-height:50px;line-height:1.2;white-space:normal;text-align:left;padding:10px 10px;font-size:25px;word-wrap:break-word}
+.fld.txt,.fld.sel{height:auto;min-height:50px;line-height:1.2;white-space:pre-wrap;text-align:left;padding:10px 10px;font-size:25px;word-wrap:break-word}
 .fld.txt.act{line-height:1.2;padding:9px 9px}
+.cur{display:inline-block;width:3px;height:1.1em;margin:0 -1px;background:#b40000;vertical-align:text-bottom;-webkit-animation:bl 1s steps(1) infinite;animation:bl 1s steps(1) infinite}
+@-webkit-keyframes bl{50%{opacity:0}}@keyframes bl{50%{opacity:0}}
 .fld.sel:after{content:"";float:right;margin-top:9px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #1565c0}
 
 /* Власні клавіатури */
@@ -74,6 +76,8 @@ td{vertical-align:middle;padding:0}
 #kt td{height:52px;background:#f2f2f2;border-radius:5px;text-align:center;font-size:26px;font-weight:bold;color:#000;cursor:pointer;padding:0}
 #kp td.press,#kt td.press{background:#9e9e9e}
 #kp td.fn,#kt td.fn{background:#d6d6d6;font-size:22px}
+#kp td[data-k="del"],#kt td[data-k="bs"]{font-size:36px;font-weight:bold;letter-spacing:-2px}
+#kt td[data-k="<"],#kt td[data-k=">"]{font-size:44px;line-height:40px}
 #kt td.on{background:#1565c0;color:#fff}
 #kt td.blank{background:transparent;cursor:default}
 #kp td[data-k=","]{font-size:40px;line-height:40px}
@@ -112,6 +116,7 @@ body.kt-open .app{padding-bottom:350px}
 #chL div.press{background:#9e9e9e}
 
 /* Екран рядка */
+.note{font-size:16px;color:#444;margin:6px 0 2px;line-height:1.25}
 .lbl{font-size:18px;font-weight:bold;color:#444;margin:9px 0 2px}
 .lbl small{font-size:15px;font-weight:bold;color:#777}
 .rbox{border:2px solid #555;padding:2px 8px 10px;background:#fff}
@@ -202,15 +207,23 @@ body.kt-open .app{padding-bottom:350px}
     <span id="re_hint" class="fld txt"></span>
     <div class="lbl">Назва в бігунку <small>(якщо порожньо — як назва)</small></div>
     <span id="re_rname" class="fld txt"></span>
+    <div id="re_std">
     <div class="lbl">Рахувати</div>
     <span id="re_method" class="fld sel"></span>
     <table class="half"><tr>
       <td><div class="lbl">Одиниці</div><span id="re_unit" class="fld sel"></span></td>
-      <td><div class="lbl">Частка діючої <small>(1 = 100%)</small></div><span id="re_factor" class="fld"></span></td>
+      <td><div class="lbl">Частка діючої <small>(1 = вся)</small></div><span id="re_factor" class="fld"></span></td>
     </tr></table>
+    <div class="note">Частка діючої — це <b>масова частка</b> (не молярна маса): яка частина маси сполуки є потрібною речовиною. Для більшості рядків лишайте 1. Кобальт у CoSO₄·7H₂O — 0,20965 (Co 58,93 ÷ 281,1): програма ділить потрібну кількість кобальту на цю частку й показує масу солі.</div>
     <div class="lbl">Куди додавати</div>
     <span id="re_group" class="fld sel"></span>
     <div id="re_prev"></div>
+    </div>
+    <div id="re_ion">
+      <div class="lbl">Продуктивність іонатора <small>(мг/хв)</small></div>
+      <span id="re_prod" class="fld"></span>
+      <div class="note">Скільки мг срібла іонатор видає за хвилину. Час срібління = літри × доза (мг/л) ÷ продуктивність × 60 сек. Змінили іонатор — змініть тут число. Раніше було 0,5.</div>
+    </div>
   </div>
 </div>
 
@@ -236,7 +249,7 @@ body.kt-open .app{padding-bottom:350px}
 
 <!-- Клавіатури -->
 <div id="kp"><table>
-  <tr><td data-k="7">7</td><td data-k="8">8</td><td data-k="9">9</td><td data-k="del" class="fn">⌫</td></tr>
+  <tr><td data-k="7">7</td><td data-k="8">8</td><td data-k="9">9</td><td data-k="del" class="fn">&lt;-</td></tr>
   <tr><td data-k="4">4</td><td data-k="5">5</td><td data-k="6">6</td><td data-k="," class="fn">,</td></tr>
   <tr><td data-k="1">1</td><td data-k="2">2</td><td data-k="3">3</td><td data-k="0">0</td></tr>
   <tr><td data-k="next" class="fn" colspan="2">Далі ▼</td><td data-k="ok" class="ok" colspan="2">Готово</td></tr>
@@ -250,7 +263,6 @@ body.kt-open .app{padding-bottom:350px}
 
 var STORE_KEY = 'syrupRecipeUA';
 var ROWS_KEY  = 'syrupRowsUA';
-var IONATOR_MG_PER_MIN = 0.5;          // продуктивність іонатора, мг/хв
 var SUGAR_L_PER_KG = 1.153;            // перерахунок цукру кг → л
 var MAXLEN = 7;                        // максимум символів у числовому полі
 var TXTMAX = 40;                       // максимум символів у текстовому полі
@@ -266,7 +278,7 @@ var CORE_CHK = ['sugarOn','agVolOn','agRateOn'];
 
 /* Рядки добавок. method: L — на літр готового, S — на кг цукру, F — фіксовано, P — % від об'єму.
    unit: мл / г / мг. factor — частка діючої речовини (результат ділиться на неї).
-   group: conc — у концентрат (сухе), liq — прямо в сироп. */
+   group: conc — у концентрат, liq — прямо в сироп. */
 var DEFAULT_ROWS = [
   {id:'cobalt',name:'Кобальт',hint:'чистий, реком. 4',rname:'Кобальт (CoSO₄·7H₂O)',method:'L',unit:'мг',factor:0.20965,group:'conc',defVal:4,defOn:false},
   {id:'b12',name:'Вітамін B12',hint:'спорт. харчування',rname:'',method:'L',unit:'мг',factor:1,group:'conc',defVal:500,defOn:false},
@@ -278,9 +290,23 @@ var DEFAULT_ROWS = [
 ];
 var METHODS = [{v:'L',t:'на літр готового'},{v:'S',t:'на кг цукру'},{v:'F',t:'фіксовано'},{v:'P',t:'% від об’єму'}];
 var UNITS   = [{v:'мл',t:'мл'},{v:'г',t:'г'},{v:'мг',t:'мг'}];
-var GROUPS  = [{v:'conc',t:'У концентрат (сухе)'},{v:'liq',t:'Прямо в сироп'}];
+var GROUPS  = [{v:'conc',t:'У концентрат'},{v:'liq',t:'Прямо в сироп'}];
 
 var rows = [];
+var CORE_KEY = 'syrupCoreUA';
+var coreCfg = {
+  agVol:{name:'Вода для концентрату',hint:'',rname:'Вода для концентрату'},
+  agRate:{name:'Срібло',hint:'макс. 1,2',rname:'Срібління',prod:0.5}
+};
+function loadCore(){
+  var s=lsGet(CORE_KEY), o=null, k, j;
+  if(s){ try{ o=JSON.parse(s); }catch(e){ o=null; } }
+  if(!o) return;
+  for(k in coreCfg) if(coreCfg.hasOwnProperty(k) && o[k]) for(j in coreCfg[k]) if(coreCfg[k].hasOwnProperty(j) && o[k][j]!==undefined) coreCfg[k][j]=o[k][j];
+  if(!(parseFloat(coreCfg.agRate.prod)>0)) coreCfg.agRate.prod=0.5;
+}
+function saveCore(){ lsSet(CORE_KEY, JSON.stringify(coreCfg)); }
+function ionProd(){ var p=parseFloat(coreCfg.agRate.prod); return p>0?p:0.5; }
 
 function $(id){ return document.getElementById(id); }
 function hasClass(el,c){ return (' '+el.className+' ').indexOf(' '+c+' ')>=0; }
@@ -443,7 +469,7 @@ function calc(f){
     (row.group==='liq'?r.liq:r.conc).push({row:row,a:a});
   }
   r.water=r.mass-r.sugar-(r.agVol+ml)/1000;              // л
-  r.exposure=f.agRateOn?Math.round(r.V*f.agRate/IONATOR_MG_PER_MIN*60):0; // сек
+  r.exposure=f.agRateOn?Math.round(r.V*f.agRate/ionProd()*60):0; // сек
   return r;
 }
 function ratioText(c){ return '['+fix(c/(100-c),2)+' : 1]'; }
@@ -484,8 +510,8 @@ function recipeHTML(f,r){
   h.push('</table>');
 
   // концентрат: вода + срібління + сухі добавки
-  if(r.agVol>0)    conc.push(line('Вода для концентрату',fmt(r.agVol,0)+' мл'));
-  if(r.exposure>0) conc.push(line('Срібління ('+fmt(f.agRate,2)+' мг/л)',r.exposure+' сек'));
+  if(r.agVol>0)    conc.push(line(esc(coreCfg.agVol.rname||coreCfg.agVol.name),fmt(r.agVol,0)+' мл'));
+  if(r.exposure>0) conc.push(line(esc(coreCfg.agRate.rname||coreCfg.agRate.name)+' ('+fmt(f.agRate,2)+' мг/л)',r.exposure+' сек'));
   conc=conc.concat(itemLines(r.conc));
   if(conc.length)  h.push('<div class="block"><table>'+conc.join('')+'</table></div>');
 
@@ -566,10 +592,11 @@ function renderKt(){
     h+='</tr>';
   }
   other=(tLayer==='uk')?[['en','ABC'],['sym','123']]:(tLayer==='en')?[['uk','АБВ'],['sym','123']]:[['uk','АБВ'],['en','ABC']];
-  h+='<tr><td colspan="2" class="fn'+(tShift?' on':'')+'" data-k="sh">Аа</td>'+
+  h+='<tr><td class="fn'+(tShift?' on':'')+'" data-k="sh">Аа</td>'+
      '<td colspan="2" class="fn" data-k="L:'+other[0][0]+'">'+other[0][1]+'</td>'+
      '<td colspan="2" class="fn" data-k="L:'+other[1][0]+'">'+other[1][1]+'</td>'+
-     '<td colspan="3" class="fn" data-k="bs">⌫</td></tr>';
+     '<td class="fn" data-k="&lt;">‹</td><td class="fn" data-k="&gt;">›</td>'+
+     '<td colspan="2" class="fn" data-k="bs">&lt;-</td></tr>';
   h+='<tr><td colspan="2" class="fn" data-k="clr">Очист</td><td colspan="4" data-k="sp">пробіл</td><td colspan="3" class="ok" data-k="ok">Готово</td></tr></table>';
   $('kt').innerHTML=h;
 }
@@ -588,24 +615,53 @@ function initKt(){
     if(td&&td.getAttribute('data-k')) tkey(td.getAttribute('data-k'));
   },false);
 }
+var caret=0, lastPt={x:0,y:0};
+function drawTxt(el,t,pos){ el.innerHTML=esc(t.substr(0,pos))+'<i class="cur"></i>'+esc(t.substr(pos)); }
+function caretFromPt(el,t){
+  var r, n, c, i, pos=0, node, off, ch;
+  try{
+    if(document.caretRangeFromPoint){
+      r=document.caretRangeFromPoint(lastPt.x,lastPt.y);
+      if(r && el.contains(r.startContainer)){
+        node=r.startContainer; off=r.startOffset; ch=el.childNodes;
+        for(i=0;i<ch.length;i++){
+          if(node===el){ if(i>=off) break; }
+          if(ch[i]===node){ pos+=off; break; }
+          pos+=(ch[i].nodeType===3)?ch[i].nodeValue.length:0;
+        }
+        return Math.max(0,Math.min(t.length,pos));
+      }
+    }
+  }catch(e){}
+  return t.length;
+}
 function tkey(k){
   if(!active || !hasClass(active,'txt')) return;
   var t=getText(active);
   if(k==='ok'){ closeKp(); return; }
   if(k==='sh'){ tShift=!tShift; renderKt(); return; }
   if(k.indexOf('L:')===0){ tLayer=k.substr(2); renderKt(); return; }
-  if(k==='bs'){ t=fresh?'':t.slice(0,-1); if(t==='') tShift=true; }
-  else if(k==='clr'){ t=''; tShift=true; }
-  else if(k==='sp'){ if(fresh) t=''; if(t!=='' && t.charAt(t.length-1)!==' ' && t.length<TXTMAX) t+=' '; }
+  if(fresh && (k==='<'||k==='>')){ caret=(k==='<')?0:t.length; }
+  else if(k==='<'){ if(caret>0) caret--; }
+  else if(k==='>'){ if(caret<t.length) caret++; }
+  else if(k==='bs'){
+    if(fresh){ t=''; caret=0; }
+    else if(caret>0){ t=t.slice(0,caret-1)+t.slice(caret); caret--; }
+    if(t==='') tShift=true;
+  }
+  else if(k==='clr'){ t=''; caret=0; tShift=true; }
+  else if(k==='sp'){
+    if(fresh){ t=''; caret=0; }
+    if(caret>0 && t.charAt(caret-1)!==' ' && t.length<TXTMAX){ t=t.slice(0,caret)+' '+t.slice(caret); caret++; }
+  }
   else {
-    if(fresh) t='';
-    if(t.length<TXTMAX) t+=k;
+    if(fresh){ t=''; caret=0; }
+    if(t.length<TXTMAX){ t=t.slice(0,caret)+k+t.slice(caret); caret++; }
     tShift=false;
   }
   fresh=false; removeClass(active,'fresh');
-  setText(active,t);
+  drawTxt(active,t,caret);
   renderKt();
-  if(active.id==='re_name'||active.id==='re_hint'||active.id==='re_rname') {}
 }
 function fieldList(){
   if(hasClass($('editor'),'hidden')) return [];
@@ -615,14 +671,14 @@ function fieldList(){
 }
 function kbEl(){ return (active&&hasClass(active,'txt'))?$('kt'):$('kp'); }
 function activate(el){
-  if(active===el){ fresh=false; removeClass(el,'fresh'); if(hasClass(el,'txt')){ tShift=false; renderKt(); } return; }
+  if(active===el){ if(hasClass(el,'txt')){ var tt=getText(el); caret=fresh?tt.length:caretFromPt(el,tt); fresh=false; removeClass(el,'fresh'); drawTxt(el,tt,caret); tShift=false; renderKt(); } else { fresh=false; removeClass(el,'fresh'); } return; }
   if(active) finish(active);
-  active=el; fresh=true;
-  addClass(el,'act'); addClass(el,'fresh');
   var txt=hasClass(el,'txt');
+  active=el; fresh=!txt; caret=getText(el).length;
+  addClass(el,'act'); if(!txt) addClass(el,'fresh');
   setClass($('kp'),'show',!txt); setClass($('kt'),'show',txt);
   setClass(document.body,'kp-open',!txt); setClass(document.body,'kt-open',txt);
-  if(txt){ tLayer='uk'; tShift=true; renderKt(); }
+  if(txt){ var t0=getText(el); drawTxt(el,t0,t0.length); caret=caretFromPt(el,t0); drawTxt(el,t0,caret); tLayer='uk'; tShift=(t0===''||caret===0); renderKt(); }
   // щоб поле не ховалося під клавіатурою
   setTimeout(function(){
     var rc=el.getBoundingClientRect(), kh=kbEl().offsetHeight||240;
@@ -713,8 +769,8 @@ function renderSec2(){
   var h=['<table class="ed">'], c=rowsOf('conc'), l=rowsOf('liq'), i, n, k, tds, el;
   h.push('<tr id="row-sugar"><td class="name">Цукор</td><td class="in"><span id="sugarUnit" class="tog">кг</span></td><td class="ck"><span id="sugarOn" class="chk">✓</span></td><td class="un"></td></tr>');
   h.push('<tr class="sep"><td colspan="4"></td></tr>');
-  h.push(coreTr('agVol','Вода для концентрату','','agVol','agVolOn','мл','@conc'));
-  h.push(coreTr('agRate','Срібло','макс. 1,2','agRate','agRateOn','мг/л','@conc'));
+  h.push(coreTr('agVol',esc(coreCfg.agVol.name),esc(coreCfg.agVol.hint),'agVol','agVolOn','мл','#agVol'));
+  h.push(coreTr('agRate',esc(coreCfg.agRate.name),esc(coreCfg.agRate.hint),'agRate','agRateOn','мг/л','#agRate'));
   for(i=0;i<c.length;i++) h.push(rowTr(c[i]));
   h.push('<tr class="sep"><td colspan="4"></td></tr>');
   if(l.length) for(i=0;i<l.length;i++) h.push(rowTr(l[i]));
@@ -741,16 +797,16 @@ function restructure(){          // перебудувати розділ зі �
 }
 
 /* ---------- сервісне віконце рядка ---------- */
-var svc={ctx:null,group:'conc',core:false};
+var svc={ctx:null,group:'conc',core:false,ck:false};
 function openSvc(ctx){
   if(active) closeKp();
-  var core=(ctx.charAt(0)==='@'), idx=core?-1:findRow(ctx), grp, list, pos;
+  var ph=(ctx.charAt(0)==='@'), ck=(ctx.charAt(0)==='#'), core=ph||ck, idx=core?-1:findRow(ctx), grp, list, pos;
   if(!core && idx<0) return;
-  grp=core?ctx.substr(1):rows[idx].group;
-  svc.ctx=ctx; svc.group=grp; svc.core=core;
-  setText($('svcT'), core?'Додати рядок':rows[idx].name);
-  $('svEdit').style.display=core?'none':'';
-  $('svAdd').setAttribute('colspan',core?'2':'1');
+  grp=ph?ctx.substr(1):(ck?'conc':rows[idx].group);
+  svc.ctx=ctx; svc.group=grp; svc.core=ph; svc.ck=ck;
+  setText($('svcT'), ph?'Додати рядок':(ck?coreCfg[ctx.substr(1)].name:rows[idx].name));
+  $('svEdit').style.display=ph?'none':'';
+  $('svAdd').setAttribute('colspan',ph?'2':'1');
   $('svMv').style.display=core?'none':'';
   $('svGap').style.display=core?'none':'';
   $('svDl').style.display=core?'none':'';
@@ -773,8 +829,8 @@ function moveRow(dir){
 function svcAction(act){
   var idx;
   if(act==='cancel'){ closeSvc(); return; }
-  if(act==='edit'){ closeSvc(); openRowEditor(svc.ctx,null,svc.group); return; }
-  if(act==='add'){ closeSvc(); openRowEditor(null,svc.core?null:svc.ctx,svc.group); return; }
+  if(act==='edit'){ closeSvc(); if(svc.ck) openCoreEditor(svc.ctx.substr(1)); else openRowEditor(svc.ctx,null,svc.group); return; }
+  if(act==='add'){ closeSvc(); openRowEditor(null,(svc.core||svc.ck)?null:svc.ctx,svc.group); return; }
   if(act==='up'){ if(!hasClass($('svUp'),'dis')) moveRow(-1); return; }
   if(act==='down'){ if(!hasClass($('svDn'),'dis')) moveRow(1); return; }
   if(act==='del'){
@@ -785,7 +841,7 @@ function svcAction(act){
 }
 
 /* ---------- екран рядка ---------- */
-var snap=null, snapY=0, editCtx={id:null,after:null,group:'conc'};
+var snap=null, snapY=0, editCtx={id:null,after:null,group:'conc',core:null};
 function labelOf(list,v){ var i; for(i=0;i<list.length;i++) if(list[i].v===v) return list[i].t; return ''; }
 function setSel(id,list,v){ var e=$(id); e.setAttribute('data-v',v); setText(e,labelOf(list,v)); }
 function selVal(id){ return $(id).getAttribute('data-v'); }
@@ -802,7 +858,8 @@ function openRowEditor(rid,afterId,group){
   snap=readForm(); snapY=window.pageYOffset||0;
   if(idx>=0) r=copyRow(rows[idx]);
   else r={id:null,name:'',hint:'',rname:'',method:'L',unit:'мл',factor:1,group:group};
-  editCtx={id:rid||null, after:afterId, group:r.group};
+  editCtx={id:rid||null, after:afterId, group:r.group, core:null};
+  $('re_std').style.display=''; $('re_ion').style.display='none';
   setText($('re_name'),r.name); setText($('re_hint'),r.hint); setText($('re_rname'),r.rname);
   setText($('re_factor'),fmt(r.factor,5));
   setSel('re_method',METHODS,r.method); setSel('re_unit',UNITS,r.unit); setSel('re_group',GROUPS,r.group);
@@ -810,7 +867,30 @@ function openRowEditor(rid,afterId,group){
   updatePrev();
   location.hash='#row';
 }
+function openCoreEditor(key){
+  var c=coreCfg[key];
+  if(active) closeKp();
+  snap=readForm(); snapY=window.pageYOffset||0;
+  editCtx={id:null, after:null, group:'conc', core:key};
+  setText($('re_name'),c.name); setText($('re_hint'),c.hint); setText($('re_rname'),c.rname);
+  $('re_std').style.display='none';
+  $('re_ion').style.display=(key==='agRate')?'':'none';
+  if(key==='agRate') setText($('re_prod'),fmt(ionProd(),3));
+  $('re_err').style.display='none';
+  location.hash='#row';
+}
+function saveCoreEditor(){
+  var c=coreCfg[editCtx.core], name, p;
+  if(active) closeKp();
+  name=trim(getText($('re_name')));
+  if(!name){ $('re_err').style.display='block'; setText($('re_err'),'Введіть назву рядка.'); window.scrollTo(0,0); return; }
+  c.name=name; c.hint=trim(getText($('re_hint'))); c.rname=trim(getText($('re_rname')));
+  if(editCtx.core==='agRate'){ p=parseNum(getText($('re_prod'))); c.prod=(p>0?p:0.5); }
+  saveCore();
+  leaveRow();
+}
 function saveRowEditor(){
+  if(editCtx.core){ saveCoreEditor(); return; }
   var name=trim(getText($('re_name'))), f=parseNum(getText($('re_factor'))), row, idx, old, i, first;
   if(active) closeKp();
   name=trim(getText($('re_name')));
@@ -876,7 +956,7 @@ function onHash(){
 
 function init(){
   var i, cells, tds;
-  loadRows(); loadProfile(); setProfile(profile);
+  loadCore(); loadRows(); loadProfile(); setProfile(profile);
   renderSec2();
   writeForm(load());
   for(i=0;i<CORE_NUM_STATIC.length;i++) (function(el){ onTap(el,function(){ activate(el); }); })($(CORE_NUM_STATIC[i]));
@@ -895,6 +975,8 @@ function init(){
     onTap(td,function(){ key(td.getAttribute('data-k')); });
   })(cells[i]);
   initKt();
+  document.addEventListener('touchstart',function(ev){ var t=ev.touches&&ev.touches[0]; if(t){ lastPt.x=t.clientX; lastPt.y=t.clientY; } },true);
+  document.addEventListener('click',function(ev){ if(ev.clientX||ev.clientY){ lastPt.x=ev.clientX; lastPt.y=ev.clientY; } },true);
 
   // сервісне віконце
   onTap($('svco'),closeSvc);
@@ -907,7 +989,7 @@ function init(){
   onTap($('choo'),closeChooser);
   onTap($('cho'),function(){});
   // екран рядка
-  var txts=['re_name','re_hint','re_rname','re_factor'];
+  var txts=['re_name','re_hint','re_rname','re_factor','re_prod'];
   for(i=0;i<txts.length;i++) (function(el){ onTap(el,function(){ activate(el); }); })($(txts[i]));
   onTap($('re_method'),function(){ if(active) closeKp(); openChooser('Рахувати',METHODS,selVal('re_method'),function(o){ setSel('re_method',METHODS,o.v); updatePrev(); }); });
   onTap($('re_unit'),function(){ if(active) closeKp(); openChooser('Одиниці',UNITS,selVal('re_unit'),function(o){ setSel('re_unit',UNITS,o.v); updatePrev(); }); });
@@ -922,6 +1004,8 @@ function init(){
     if(hasClass(active,'txt')){
       if(ev.key && ev.key.length===1){ ev.preventDefault(); tkey(ev.key); }
       else if(c===8){ ev.preventDefault(); tkey('bs'); }
+      else if(c===37){ ev.preventDefault(); tkey('<'); }
+      else if(c===39){ ev.preventDefault(); tkey('>'); }
       else if(c===13){ ev.preventDefault(); tkey('ok'); }
       return;
     }
